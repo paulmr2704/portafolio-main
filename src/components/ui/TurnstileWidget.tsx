@@ -36,13 +36,23 @@ export default function TurnstileWidget({
   onVerify,
   onExpire,
   onError,
-  siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAGT13yP9ckHiUEAm",
+  siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAGTl3yP9ckHiUEAm",
   theme = "light",
 }: TurnstileWidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
   const [scriptLoaded, setScriptLoaded] = useState(false);
   const [activeKey, setActiveKey] = useState(siteKey);
+
+  const onVerifyRef = useRef(onVerify);
+  const onExpireRef = useRef(onExpire);
+  const onErrorRef = useRef(onError);
+
+  useEffect(() => {
+    onVerifyRef.current = onVerify;
+    onExpireRef.current = onExpire;
+    onErrorRef.current = onError;
+  }, [onVerify, onExpire, onError]);
 
   useEffect(() => {
     // Si ya existe en window el objeto turnstile y el script cargó
@@ -53,10 +63,10 @@ export default function TurnstileWidget({
             sitekey: activeKey,
             theme,
             callback: (token: string) => {
-              onVerify(token);
+              onVerifyRef.current(token);
             },
             "expired-callback": () => {
-              onExpire?.();
+              onExpireRef.current?.();
             },
             "error-callback": () => {
               // Si falla por dominio local en localhost (error 400020), usamos la clave oficial de prueba
@@ -73,7 +83,7 @@ export default function TurnstileWidget({
                 setActiveKey("1x00000000000000000000AA");
                 return;
               }
-              onError?.();
+              onErrorRef.current?.();
             },
           });
           widgetIdRef.current = id;
@@ -93,7 +103,7 @@ export default function TurnstileWidget({
         widgetIdRef.current = null;
       }
     };
-  }, [scriptLoaded, activeKey, theme, onVerify, onExpire, onError]);
+  }, [scriptLoaded, activeKey, theme]);
 
   const handleScriptLoad = () => {
     setScriptLoaded(true);

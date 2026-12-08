@@ -238,11 +238,6 @@ export default function ContactFormIsland() {
             <span>{feedback}</span>
           </div>
         )}
-
-        <p className="text-[11px] font-mono font-semibold text-[#5F6B7A] leading-relaxed">
-          Seguridad activa: Validación Zod estricta · Rate Limiting en servidor
-          (HTTP 429) · Almacenamiento parametrizado en Neon PostgreSQL.
-        </p>
       </form>
     </div>
   );
