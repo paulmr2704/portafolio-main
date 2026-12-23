@@ -47,6 +47,8 @@ export interface ProjectCaseStudy {
   highlights: string[];
   technologies: string[];
   githubUrl?: string;
+  liveUrl?: string;
+  liveLabel?: string;
   institution?: string;
   progress?: {
     label: string;

@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Eye, X } from "lucide-react";
+import { useIsClient } from "@/lib/use-is-client";
 import type { ProjectEvidence } from "@/types/portfolio";
 
 interface EvidenceModalProps {
@@ -19,6 +21,7 @@ export default function EvidenceModal({
 }: EvidenceModalProps) {
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const mounted = useIsClient();
 
   useEffect(() => {
     if (!open) return;
@@ -61,18 +64,20 @@ export default function EvidenceModal({
         <span>{buttonLabel || `Evidencias (${evidences.length})`}</span>
       </button>
 
-      <AnimatePresence>
-        {open && currentEvidence && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Evidencias técnicas de ${projectTitle}`}
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1E242B]/75 backdrop-blur-sm"
-            onClick={() => setOpen(false)}
-          >
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {open && currentEvidence && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label={`Evidencias técnicas de ${projectTitle}`}
+                className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8 bg-[#1E242B]/75 backdrop-blur-sm"
+                onClick={() => setOpen(false)}
+              >
             <motion.div
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -179,7 +184,9 @@ export default function EvidenceModal({
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+          </AnimatePresence>,
+          document.body
+        )}
     </>
   );
 }

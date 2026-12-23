@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, ExternalLink, ShieldCheck, Trophy } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Globe, ShieldCheck, Trophy } from "lucide-react";
 import SectionHeader from "@/components/ui/SectionHeader";
 import EvidenceModal from "@/components/ui/EvidenceModal";
 import { GithubIcon } from "@/components/ui/Icons";
@@ -151,6 +151,19 @@ export default function ProjectsSection() {
                       evidences={project.evidences}
                       buttonLabel={`Ver Evidencias (${project.evidences.length})`}
                     />
+                  )}
+
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="sketch-btn-yellow inline-flex items-center gap-1.5 py-2.5 px-3.5 rounded-xl text-xs font-extrabold"
+                    >
+                      <Globe className="w-3.5 h-3.5" />
+                      <span>{project.liveLabel || "Ver Web"}</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
                   )}
 
                   {project.githubUrl && (

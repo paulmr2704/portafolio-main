@@ -54,6 +54,19 @@ export const CERTIFICATIONS_DATA: InstitutionalCertification[] = [
     featured: true,
   },
   {
+    id: "hackfury-north-pole-ctf",
+    title: "North Pole CTF 2026 & Ranking #12/1,545 HackFury",
+    issuer: "HackFury & CyberDune",
+    date: "Diciembre 2026",
+    hoursOrCode: "Top #12/1,545 Plataforma · #34/68 CTF 24h",
+    category: "Ciberseguridad",
+    description:
+      "Posicioné mi perfil @kairos! en el puesto #12 de 1,545 usuarios en HackFury tras resolver 13 labs técnicos (Kubernetes, Firmware, Modbus/OT, DFIR y AI Security). En el evento North Pole CTF 24h competí 19h en solitario (FURY.sh) frente a equipos de 2–5 integrantes, alcanzando Top 7–10 parcial sin pistas y cerrando #34 de 68 (1,242 pts).",
+    verifyUrl: "https://www.hackfury.com/verify/6a2d00b412e24a4bd8f1a8a7ec28ea9f",
+    verifyLabel: "Verificar Credencial HackFury",
+    featured: true,
+  },
+  {
     id: "congreso-ia-latam",
     title: "1er Congreso IA LATAM 2026",
     issuer: "Comunidad IA LATAM",

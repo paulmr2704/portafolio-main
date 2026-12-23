@@ -7,6 +7,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   ExternalLink,
+  Globe,
   Layers,
   ShieldCheck,
   Target,
@@ -141,6 +142,19 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
             </div>
 
             <div className="pt-3 flex flex-wrap items-center gap-3">
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="sketch-btn-yellow inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-extrabold"
+                >
+                  <Globe className="w-4 h-4" />
+                  <span>{project.liveLabel || "Visitar Web en Producción"}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
+
               {project.githubUrl && (
                 <a
                   href={project.githubUrl}

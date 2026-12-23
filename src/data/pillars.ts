@@ -7,7 +7,7 @@ export const PILLARS_DATA: PillarItem[] = [
     shortTitle: "Ciberseguridad & SOC",
     title: "Operaciones SOC, Threat Hunting & Arquitectura Zero Trust",
     description:
-      "Formación especializada en la UPC, ITBA (Argentina), Pontificia Universidad Javeriana, Google, Microsoft y EC-Council. Enfocado en detección proactiva, correlación de telemetría y defensa en profundidad.",
+      "Me especialicé en la UPC, ITBA (Argentina), Pontificia Universidad Javeriana, Google, Microsoft y EC-Council. Me enfoco en detección proactiva, correlación de telemetría y defensa en profundidad.",
     highlights: [
       {
         label: "SIEM & Threat Hunting",
@@ -49,7 +49,7 @@ export const PILLARS_DATA: PillarItem[] = [
     shortTitle: "Psicología & Factor Humano",
     title: "Psicología Organizacional & Mitigación del Riesgo Humano",
     description:
-      "Estudiante de Psicología Organizacional en la Universidad Peruana de Ciencias Aplicadas (UPC). Analizo cómo toman decisiones las personas bajo presión para blindar el eslabón más atacado en seguridad: el factor humano.",
+      "Estudio Psicología Organizacional en la Universidad Peruana de Ciencias Aplicadas (UPC). Analizo cómo toman decisiones las personas bajo presión para blindar el eslabón más atacado en seguridad: el factor humano.",
     highlights: [
       {
         label: "Ingeniería Social & Phishing Defensivo",
@@ -89,7 +89,7 @@ export const PILLARS_DATA: PillarItem[] = [
     shortTitle: "IA & Agentes Autónomos",
     title: "Agentes Inteligentes para Detección Antifraude y Automatización",
     description:
-      "Co-desarrollador de Yape Track AI, proyecto premiado con el 2º Puesto Internacional en la Hackathon de Ciberseguridad e IA del ITBA (Buenos Aires, Argentina).",
+      "Co-desarrollé Yape Track AI, proyecto con el que obtuvimos el 2º Puesto Internacional en la Hackathon de Ciberseguridad e IA del ITBA (Buenos Aires, Argentina).",
     highlights: [
       {
         label: "Agentes Autónomos de Seguridad",
@@ -129,7 +129,7 @@ export const PILLARS_DATA: PillarItem[] = [
     shortTitle: "UX/UI & Análisis de Datos",
     title: "Diseño de Producto Accesible & Toma de Decisiones Basada en Datos",
     description:
-      "Doble certificación profesional de Google en UX Design y Data Analytics complementada con Cisco Data Science. Transformo telemetría compleja en experiencias claras, medibles y accesibles.",
+      "Cuento con doble certificación profesional de Google en UX Design y Data Analytics complementada con Cisco Data Science. Transformo telemetría compleja en experiencias claras, medibles y accesibles.",
     highlights: [
       {
         label: "Design Thinking & Sistemas Figma Hi-Fi",

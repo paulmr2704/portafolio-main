@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, FileCheck2, X } from "lucide-react";
+import { useIsClient } from "@/lib/use-is-client";
 
 interface PdfPreviewModalProps {
   title: string;
@@ -20,6 +22,7 @@ export default function PdfPreviewModal({
   variant = "white",
 }: PdfPreviewModalProps) {
   const [open, setOpen] = useState(false);
+  const mounted = useIsClient();
 
   useEffect(() => {
     if (!open) return;
@@ -54,18 +57,20 @@ export default function PdfPreviewModal({
         <span>{buttonLabel}</span>
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Certificado PDF: ${title}`}
-            className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1E242B]/75 backdrop-blur-sm"
-            onClick={() => setOpen(false)}
-          >
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                role="dialog"
+                aria-modal="true"
+                aria-label={`Certificado PDF: ${title}`}
+                className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8 bg-[#1E242B]/75 backdrop-blur-sm"
+                onClick={() => setOpen(false)}
+              >
             <motion.div
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -143,7 +148,9 @@ export default function PdfPreviewModal({
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+          </AnimatePresence>,
+          document.body
+        )}
     </>
   );
 }
